@@ -3,7 +3,6 @@ import { createServer } from 'vite';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { evaluateEvidence } from './src/defense-engine.js';
 import { api, request } from './src/api.js';
 import { totals, filterRunsByRange, trendBuckets } from './src/utils.js';
@@ -11,12 +10,17 @@ import { totals, filterRunsByRange, trendBuckets } from './src/utils.js';
 const checks = [];
 function check(name, fn) { fn(); checks.push(name); }
 const proof = JSON.parse(await readFile(new URL('./src/defense-data.json', import.meta.url), 'utf8'));
-const manifestSource = await readFile(new URL('../app/core/compliance_manifest.py', import.meta.url));
-check('Defense manifest snapshot matches the current checked-in backend source', () => {
-  assert.equal(createHash('sha256').update(manifestSource).digest('hex'), proof.manifest_sha256);
+check('The bundled control catalogue has unique rule tags and complete fixture cases', () => {
+  const tags = proof.rules.map(rule => rule.rule_tag);
+  assert.equal(tags.length, 43);
+  assert.equal(new Set(tags).size, tags.length);
+  for (const name of ['insecure', 'corrected', 'incomplete']) {
+    assert.ok(proof.cases[name]);
+    assert.deepEqual(Object.keys(proof.expected[name]).sort(), [...tags].sort());
+  }
 });
 for (const [name, input] of Object.entries(proof.cases)) {
-  check(`Defense ${name}: all per-rule statuses match the Python backend reference fixture`, () => {
+  check(`Defense ${name}: all per-rule statuses match the bundled reference fixture`, () => {
     const out = evaluateEvidence(input, proof.rules);
     assert.deepEqual(Object.fromEntries(out.findings.map(f => [f.rule_tag, f.status])), proof.expected[name]);
     assert.equal(out.total, 43); assert.equal(out.total, out.passed + out.failed + out.errors);

@@ -1,4 +1,4 @@
-const API = '/api/v1';
+const API = (import.meta.env?.VITE_API_BASE_URL || '/api/v1').replace(/\/+$/, '');
 
 export async function request(path, { signal, ...options } = {}) {
   const timeout = AbortSignal.timeout(path === '/scans/upload' ? 60000 : 15000);
@@ -13,7 +13,7 @@ export async function request(path, { signal, ...options } = {}) {
   }
   if (response.status === 401) throw Object.assign(new Error('Sign in required'), { auth: true });
   if ([502, 503, 504].includes(response.status)) {
-    throw new Error('The live backend is unavailable. Start the local demo server or open the sample workspace.');
+    throw new Error('The live API is unavailable. Check the backend connection or open the sample workspace.');
   }
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
