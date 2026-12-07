@@ -1,0 +1,838 @@
+{
+  "manifest_sha256": "f250440980c3a50ea6d7f952b5d0207dedecdae48fb742dba5c25abf57841a9e",
+  "rules": [
+    {
+      "rule_tag": "peca_ssh_root_disabled",
+      "framework": "PECA",
+      "title": "SSH root login must be disabled",
+      "severity": "Critical",
+      "clause_reference": "PECA-2016-S.40",
+      "technical_description": "PermitRootLogin must be 'no' in sshd_config. Direct root SSH violates PECA S.40 unauthorized-access controls.",
+      "yaml_check": {
+        "field": "PermitRootLogin",
+        "op": "eq",
+        "value": "no",
+        "msg": "SSH PermitRootLogin is not 'no'"
+      }
+    },
+    {
+      "rule_tag": "peca_password_min_length",
+      "framework": "PECA",
+      "title": "Minimum password length >= 8",
+      "severity": "High",
+      "clause_reference": "PECA-2016-S.41",
+      "technical_description": "PASS_MIN_LEN in /etc/login.defs must be >= 8.",
+      "yaml_check": {
+        "field": "min_password_length",
+        "op": "gte",
+        "value": 8,
+        "msg": "min_password_length is below 8"
+      }
+    },
+    {
+      "rule_tag": "peca_auditd_running",
+      "framework": "PECA",
+      "title": "Audit logging must be enabled",
+      "severity": "High",
+      "clause_reference": "PECA-2016-S.43",
+      "technical_description": "auditd must be active. Ensures system-call audit trails required by PECA.",
+      "yaml_check": {
+        "field": "logging_enabled",
+        "op": "truthy",
+        "msg": "logging_enabled is false or missing"
+      }
+    },
+    {
+      "rule_tag": "peca_firewall_active",
+      "framework": "PECA",
+      "title": "Host-based firewall must be active",
+      "severity": "High",
+      "clause_reference": "PECA-2016-S.44",
+      "technical_description": "ufw or firewalld must be active.",
+      "yaml_check": {
+        "field": "firewall_enabled",
+        "op": "truthy",
+        "msg": "firewall_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "peca_mfa_enforced",
+      "framework": "PECA",
+      "title": "Multi-factor authentication must be enforced",
+      "severity": "Critical",
+      "clause_reference": "PECA-2016-S.42",
+      "technical_description": "MFA must be enabled for all administrative access.",
+      "yaml_check": {
+        "field": "mfa_enabled",
+        "op": "truthy",
+        "msg": "mfa_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "peca_tls_enforced",
+      "framework": "PECA",
+      "title": "TLS must be enforced in transit",
+      "severity": "High",
+      "clause_reference": "PECA-2016-S.45",
+      "technical_description": "All data in transit must be protected with TLS.",
+      "yaml_check": {
+        "field": "enforce_tls",
+        "op": "truthy",
+        "msg": "enforce_tls is false"
+      }
+    },
+    {
+      "rule_tag": "peca_backup_encrypted",
+      "framework": "PECA",
+      "title": "Backups must be encrypted",
+      "severity": "High",
+      "clause_reference": "PECA-2016-S.46",
+      "technical_description": "All backup data must be encrypted at rest.",
+      "yaml_check": {
+        "field": "backup_encrypted",
+        "op": "truthy",
+        "msg": "backup_encrypted is false"
+      }
+    },
+    {
+      "rule_tag": "peca_db_encrypted",
+      "framework": "PECA",
+      "title": "Database storage must be encrypted",
+      "severity": "Critical",
+      "clause_reference": "PECA-2016-S.47",
+      "technical_description": "Database volumes must have encryption enabled.",
+      "yaml_check": {
+        "field": "storage_encrypted",
+        "op": "truthy",
+        "msg": "storage_encrypted is false"
+      }
+    },
+    {
+      "rule_tag": "peca_data_retention",
+      "framework": "PECA",
+      "title": "Data retention policy must be declared",
+      "severity": "Medium",
+      "clause_reference": "PECA-2016-S.29",
+      "technical_description": "A documented data retention policy must exist for evidentiary purposes.",
+      "yaml_check": {
+        "field": "retention_policy",
+        "op": "truthy",
+        "msg": "retention_policy is not declared"
+      }
+    },
+    {
+      "rule_tag": "peca_public_ip_critical",
+      "framework": "PECA",
+      "title": "Critical infrastructure must not have public IP",
+      "severity": "Critical",
+      "clause_reference": "PECA-2016-S.48",
+      "technical_description": "Resources tagged as critical must not be exposed with a public IP.",
+      "yaml_check": {
+        "field": "resources",
+        "op": "no_public_ip_critical",
+        "msg": "Critical resource has public IP"
+      }
+    },
+    {
+      "rule_tag": "peca_unrestricted_ssh",
+      "framework": "PECA",
+      "title": "SSH must not be open to 0.0.0.0/0",
+      "severity": "Critical",
+      "clause_reference": "PECA-2016-S.49",
+      "technical_description": "Security group rules must not allow SSH from the entire internet.",
+      "yaml_check": {
+        "field": "resources",
+        "op": "no_open_ssh",
+        "msg": "SSH is open to 0.0.0.0/0"
+      }
+    },
+    {
+      "rule_tag": "fbr_unattended_upgrades",
+      "framework": "FBR",
+      "title": "Security patches must be applied within 30 days",
+      "severity": "High",
+      "clause_reference": "FBR-IT-3.2",
+      "technical_description": "days_since_last_patch must be <= 30.",
+      "yaml_check": {
+        "field": "days_since_last_patch",
+        "op": "lte",
+        "value": 30,
+        "msg": "days_since_last_patch exceeds 30 days"
+      }
+    },
+    {
+      "rule_tag": "fbr_ntp_synchronized",
+      "framework": "FBR",
+      "title": "System clock must be NTP-synchronized",
+      "severity": "Medium",
+      "clause_reference": "FBR-IT-3.5",
+      "technical_description": "Accurate time is mandatory for FBR audit log integrity.",
+      "yaml_check": {
+        "field": "ntp_enabled",
+        "op": "truthy",
+        "msg": "ntp_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "fbr_world_writable_files_absent",
+      "framework": "FBR",
+      "title": "PII fields must be masked",
+      "severity": "Critical",
+      "clause_reference": "FBR-IT-4.1",
+      "technical_description": "PII fields in reports and UI must be masked to prevent data exposure.",
+      "yaml_check": {
+        "field": "pii_fields_masked",
+        "op": "truthy",
+        "msg": "pii_fields_masked is false"
+      }
+    },
+    {
+      "rule_tag": "fbr_root_path_clean",
+      "framework": "FBR",
+      "title": "RBAC must be enabled",
+      "severity": "High",
+      "clause_reference": "FBR-IT-4.2",
+      "technical_description": "Role-based access control must be enforced for all system access.",
+      "yaml_check": {
+        "field": "rbac_enabled",
+        "op": "truthy",
+        "msg": "rbac_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "fbr_pii_encrypted",
+      "framework": "FBR",
+      "title": "PII data must be encrypted",
+      "severity": "Critical",
+      "clause_reference": "FBR-IT-2.1",
+      "technical_description": "Any dataset containing PII must be encrypted.",
+      "yaml_check": {
+        "field": "pii_encrypted",
+        "op": "truthy",
+        "msg": "PII data is not encrypted"
+      }
+    },
+    {
+      "rule_tag": "fbr_transaction_logging",
+      "framework": "FBR",
+      "title": "Transaction logging must be enabled",
+      "severity": "High",
+      "clause_reference": "FBR-IT-5.3",
+      "technical_description": "All financial transactions must be logged for audit purposes.",
+      "yaml_check": {
+        "field": "transaction_logging",
+        "op": "truthy",
+        "msg": "transaction_logging is false"
+      }
+    },
+    {
+      "rule_tag": "fbr_session_timeout",
+      "framework": "FBR",
+      "title": "Session timeout must be <= 60 minutes",
+      "severity": "Medium",
+      "clause_reference": "FBR-IT-4.3",
+      "technical_description": "Idle sessions must time out within 60 minutes.",
+      "yaml_check": {
+        "field": "session_timeout_minutes",
+        "op": "lte",
+        "value": 60,
+        "msg": "session_timeout_minutes exceeds 60"
+      }
+    },
+    {
+      "rule_tag": "fbr_third_party_consent",
+      "framework": "FBR",
+      "title": "Third-party data sharing requires consent",
+      "severity": "Critical",
+      "clause_reference": "FBR-IT-8.1",
+      "technical_description": "Taxpayer data shared with third parties requires documented consent.",
+      "yaml_check": {
+        "field": "third_party_consent",
+        "op": "truthy",
+        "msg": "Third-party sharing without consent"
+      }
+    },
+    {
+      "rule_tag": "fbr_weak_encryption",
+      "framework": "FBR",
+      "title": "Deprecated encryption algorithms must not be used",
+      "severity": "Critical",
+      "clause_reference": "FBR-IT-2.2",
+      "technical_description": "DES, MD5, RC4 must not be used for encryption.",
+      "yaml_check": {
+        "field": "encryption_algorithm",
+        "op": "not_in",
+        "value": [
+          "DES",
+          "MD5",
+          "RC4"
+        ],
+        "msg": "Weak encryption algorithm in use"
+      }
+    },
+    {
+      "rule_tag": "fbr_data_retention_years",
+      "framework": "FBR",
+      "title": "Data retention must not exceed 7 years",
+      "severity": "Low",
+      "clause_reference": "FBR-IT-7.2",
+      "technical_description": "Taxpayer records should not be retained beyond 7 years without justification.",
+      "yaml_check": {
+        "field": "retention_years",
+        "op": "lte",
+        "value": 7,
+        "msg": "Data retained beyond 7 years"
+      }
+    },
+    {
+      "rule_tag": "iso_ssh_protocol_2",
+      "framework": "ISO",
+      "title": "Deprecated TLS versions must not be used",
+      "severity": "Critical",
+      "clause_reference": "ISO27001-A.8.20",
+      "technical_description": "TLS 1.0 has known weaknesses. TLS 1.2+ must be used.",
+      "yaml_check": {
+        "field": "tls_version",
+        "op": "not_eq",
+        "value": "TLSv1.0",
+        "msg": "Deprecated TLS 1.0 in use"
+      }
+    },
+    {
+      "rule_tag": "iso_cron_restricted",
+      "framework": "ISO",
+      "title": "Session timeout must be configured",
+      "severity": "Medium",
+      "clause_reference": "ISO27001-A.8.18",
+      "technical_description": "Sessions must have a maximum timeout configured.",
+      "yaml_check": {
+        "field": "session_timeout_minutes",
+        "op": "lte",
+        "value": 60,
+        "msg": "Session timeout exceeds 60 minutes"
+      }
+    },
+    {
+      "rule_tag": "iso_core_dumps_disabled",
+      "framework": "ISO",
+      "title": "MFA must be enforced",
+      "severity": "High",
+      "clause_reference": "ISO27001-A.8.7",
+      "technical_description": "Multi-factor authentication must be enabled.",
+      "yaml_check": {
+        "field": "mfa_enabled",
+        "op": "truthy",
+        "msg": "mfa_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "iso_aide_installed",
+      "framework": "ISO",
+      "title": "Audit log retention must be >= 90 days",
+      "severity": "High",
+      "clause_reference": "ISO27001-A.8.8",
+      "technical_description": "Audit logs must be retained for at least 90 days.",
+      "yaml_check": {
+        "field": "log_retention_days",
+        "op": "gte",
+        "value": 90,
+        "msg": "log_retention_days is below 90"
+      }
+    },
+    {
+      "rule_tag": "iso_public_bucket",
+      "framework": "ISO",
+      "title": "Storage buckets must not be publicly readable",
+      "severity": "High",
+      "clause_reference": "ISO27001-A.9.4.1",
+      "technical_description": "S3 buckets must not have public-read ACL.",
+      "yaml_check": {
+        "field": "resources",
+        "op": "no_public_bucket",
+        "msg": "A storage bucket has public-read ACL"
+      }
+    },
+    {
+      "rule_tag": "iso_access_review",
+      "framework": "ISO",
+      "title": "Periodic access rights review must be enabled",
+      "severity": "Medium",
+      "clause_reference": "ISO27001-A.9.2.5",
+      "technical_description": "Access rights must be reviewed periodically.",
+      "yaml_check": {
+        "field": "access_review_enabled",
+        "op": "truthy",
+        "msg": "access_review_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "iso_vulnerability_scanning",
+      "framework": "ISO",
+      "title": "Vulnerability scanning must be enabled",
+      "severity": "High",
+      "clause_reference": "ISO27001-A.12.6.1",
+      "technical_description": "Systems must be regularly scanned for vulnerabilities.",
+      "yaml_check": {
+        "field": "vulnerability_scanning",
+        "op": "truthy",
+        "msg": "vulnerability_scanning is false"
+      }
+    },
+    {
+      "rule_tag": "iso_incident_response",
+      "framework": "ISO",
+      "title": "Incident response plan must exist",
+      "severity": "High",
+      "clause_reference": "ISO27001-A.16.1.1",
+      "technical_description": "A documented incident response plan must be in place.",
+      "yaml_check": {
+        "field": "incident_response_plan",
+        "op": "truthy",
+        "msg": "incident_response_plan is not defined"
+      }
+    },
+    {
+      "rule_tag": "iso_key_rotation",
+      "framework": "ISO",
+      "title": "Encryption key rotation must be enabled",
+      "severity": "Medium",
+      "clause_reference": "ISO27001-A.10.1.1",
+      "technical_description": "Encryption keys must be rotated automatically.",
+      "yaml_check": {
+        "field": "key_rotation_enabled",
+        "op": "truthy",
+        "msg": "key_rotation_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "iso_supplier_review",
+      "framework": "ISO",
+      "title": "Supplier security review must be performed",
+      "severity": "Medium",
+      "clause_reference": "ISO27001-A.15.2.1",
+      "technical_description": "Third-party suppliers must undergo security review.",
+      "yaml_check": {
+        "field": "third_party_review",
+        "op": "truthy",
+        "msg": "third_party_review is false"
+      }
+    },
+    {
+      "rule_tag": "iso_change_management",
+      "framework": "ISO",
+      "title": "Change management process must be documented",
+      "severity": "Medium",
+      "clause_reference": "ISO27001-A.12.1.2",
+      "technical_description": "A change management process must exist.",
+      "yaml_check": {
+        "field": "change_management_process",
+        "op": "truthy",
+        "msg": "change_management_process is false"
+      }
+    },
+    {
+      "rule_tag": "nist_least_privilege",
+      "framework": "NIST",
+      "title": "IAM policies must not grant wildcard actions",
+      "severity": "Critical",
+      "clause_reference": "NIST-800-53-AC-6",
+      "technical_description": "No IAM policy should grant '*' actions.",
+      "yaml_check": {
+        "field": "resources",
+        "op": "no_wildcard_iam",
+        "msg": "IAM policy has wildcard actions"
+      }
+    },
+    {
+      "rule_tag": "nist_continuous_monitoring",
+      "framework": "NIST",
+      "title": "Continuous monitoring must be enabled",
+      "severity": "Medium",
+      "clause_reference": "NIST-800-53-CA-7",
+      "technical_description": "Security monitoring must be continuously active.",
+      "yaml_check": {
+        "field": "continuous_monitoring",
+        "op": "truthy",
+        "msg": "continuous_monitoring is false"
+      }
+    },
+    {
+      "rule_tag": "nist_mfa",
+      "framework": "NIST",
+      "title": "MFA must be enabled (NIST)",
+      "severity": "High",
+      "clause_reference": "NIST-800-53-IA-2",
+      "technical_description": "Multi-factor authentication required per NIST IA-2.",
+      "yaml_check": {
+        "field": "mfa_enabled",
+        "op": "truthy",
+        "msg": "mfa_enabled is false"
+      }
+    },
+    {
+      "rule_tag": "nist_patch_management",
+      "framework": "NIST",
+      "title": "Systems must be patched within 30 days",
+      "severity": "High",
+      "clause_reference": "NIST-800-53-SI-2",
+      "technical_description": "No more than 30 days without a security patch.",
+      "yaml_check": {
+        "field": "days_since_last_patch",
+        "op": "lte",
+        "value": 30,
+        "msg": "System unpatched for over 30 days"
+      }
+    },
+    {
+      "rule_tag": "nist_log_retention",
+      "framework": "NIST",
+      "title": "Audit logs must be retained >= 90 days",
+      "severity": "Medium",
+      "clause_reference": "NIST-800-53-AU-11",
+      "technical_description": "Audit log retention must be at least 90 days.",
+      "yaml_check": {
+        "field": "log_retention_days",
+        "op": "gte",
+        "value": 90,
+        "msg": "log_retention_days below 90"
+      }
+    },
+    {
+      "rule_tag": "nist_privileged_monitoring",
+      "framework": "NIST",
+      "title": "Privileged account activity must be monitored",
+      "severity": "High",
+      "clause_reference": "NIST-800-53-AC-2",
+      "technical_description": "All privileged account actions must be actively monitored.",
+      "yaml_check": {
+        "field": "privileged_account_monitoring",
+        "op": "truthy",
+        "msg": "privileged_account_monitoring is false"
+      }
+    },
+    {
+      "rule_tag": "nist_tls_version",
+      "framework": "NIST",
+      "title": "Deprecated TLS 1.0 must not be used",
+      "severity": "Critical",
+      "clause_reference": "NIST-800-53-SC-8",
+      "technical_description": "TLS 1.0 is deprecated. TLS 1.2+ required.",
+      "yaml_check": {
+        "field": "tls_version",
+        "op": "not_eq",
+        "value": "TLSv1.0",
+        "msg": "Deprecated TLS 1.0 in use"
+      }
+    },
+    {
+      "rule_tag": "nist_contingency_plan",
+      "framework": "NIST",
+      "title": "Contingency/DR plan must exist",
+      "severity": "Medium",
+      "clause_reference": "NIST-800-53-CP-2",
+      "technical_description": "A documented disaster recovery plan must exist.",
+      "yaml_check": {
+        "field": "contingency_plan",
+        "op": "truthy",
+        "msg": "contingency_plan is not defined"
+      }
+    },
+    {
+      "rule_tag": "nist_baseline_config",
+      "framework": "NIST",
+      "title": "Baseline configuration must be documented",
+      "severity": "Low",
+      "clause_reference": "NIST-800-53-CM-2",
+      "technical_description": "A documented baseline configuration must exist.",
+      "yaml_check": {
+        "field": "baseline_configuration",
+        "op": "truthy",
+        "msg": "baseline_configuration is not documented"
+      }
+    },
+    {
+      "rule_tag": "nist_remote_access",
+      "framework": "NIST",
+      "title": "Remote access must be encrypted",
+      "severity": "Critical",
+      "clause_reference": "NIST-800-53-AC-17",
+      "technical_description": "VPN or remote access sessions must use encryption.",
+      "yaml_check": {
+        "field": "vpn_encrypted",
+        "op": "truthy",
+        "msg": "vpn_encrypted is false"
+      }
+    },
+    {
+      "rule_tag": "nist_boundary_protection",
+      "framework": "NIST",
+      "title": "Boundary protection must be enabled",
+      "severity": "High",
+      "clause_reference": "NIST-800-53-SC-7",
+      "technical_description": "A firewall or boundary protection mechanism must be enabled.",
+      "yaml_check": {
+        "field": "firewall_enabled",
+        "op": "truthy",
+        "msg": "firewall_enabled is false"
+      }
+    }
+  ],
+  "cases": {
+    "insecure": {
+      "PermitRootLogin": "no",
+      "min_password_length": 8,
+      "logging_enabled": true,
+      "firewall_enabled": false,
+      "mfa_enabled": false,
+      "enforce_tls": true,
+      "backup_encrypted": true,
+      "storage_encrypted": true,
+      "retention_policy": true,
+      "days_since_last_patch": 30,
+      "ntp_enabled": true,
+      "pii_fields_masked": true,
+      "rbac_enabled": true,
+      "pii_encrypted": true,
+      "transaction_logging": true,
+      "session_timeout_minutes": 60,
+      "third_party_consent": true,
+      "encryption_algorithm": "AES-256",
+      "retention_years": 7,
+      "tls_version": "TLSv1.0",
+      "log_retention_days": 7,
+      "access_review_enabled": true,
+      "vulnerability_scanning": true,
+      "incident_response_plan": true,
+      "key_rotation_enabled": true,
+      "third_party_review": true,
+      "change_management_process": true,
+      "continuous_monitoring": true,
+      "privileged_account_monitoring": true,
+      "contingency_plan": true,
+      "baseline_configuration": true,
+      "vpn_encrypted": true,
+      "resources": [
+        {
+          "type": "aws_instance",
+          "name": "demo-api",
+          "public_ip": false,
+          "criticality": "high"
+        },
+        {
+          "type": "aws_s3_bucket",
+          "name": "demo-evidence",
+          "acl": "public-read"
+        },
+        {
+          "type": "aws_security_group_rule",
+          "name": "demo-ssh",
+          "cidr": "10.0.0.0/24",
+          "from_port": 22
+        },
+        {
+          "type": "iam_policy",
+          "name": "demo-reader",
+          "wildcard_action": false
+        }
+      ]
+    },
+    "corrected": {
+      "PermitRootLogin": "no",
+      "min_password_length": 8,
+      "logging_enabled": true,
+      "firewall_enabled": true,
+      "mfa_enabled": true,
+      "enforce_tls": true,
+      "backup_encrypted": true,
+      "storage_encrypted": true,
+      "retention_policy": true,
+      "days_since_last_patch": 30,
+      "ntp_enabled": true,
+      "pii_fields_masked": true,
+      "rbac_enabled": true,
+      "pii_encrypted": true,
+      "transaction_logging": true,
+      "session_timeout_minutes": 60,
+      "third_party_consent": true,
+      "encryption_algorithm": "AES-256",
+      "retention_years": 7,
+      "tls_version": "TLSv1.3",
+      "log_retention_days": 90,
+      "access_review_enabled": true,
+      "vulnerability_scanning": true,
+      "incident_response_plan": true,
+      "key_rotation_enabled": true,
+      "third_party_review": true,
+      "change_management_process": true,
+      "continuous_monitoring": true,
+      "privileged_account_monitoring": true,
+      "contingency_plan": true,
+      "baseline_configuration": true,
+      "vpn_encrypted": true,
+      "resources": [
+        {
+          "type": "aws_instance",
+          "name": "demo-api",
+          "public_ip": false,
+          "criticality": "high"
+        },
+        {
+          "type": "aws_s3_bucket",
+          "name": "demo-evidence",
+          "acl": "private"
+        },
+        {
+          "type": "aws_security_group_rule",
+          "name": "demo-ssh",
+          "cidr": "10.0.0.0/24",
+          "from_port": 22
+        },
+        {
+          "type": "iam_policy",
+          "name": "demo-reader",
+          "wildcard_action": false
+        }
+      ]
+    },
+    "incomplete": {
+      "mfa_enabled": false
+    }
+  },
+  "expected": {
+    "insecure": {
+      "peca_ssh_root_disabled": "Pass",
+      "peca_password_min_length": "Pass",
+      "peca_auditd_running": "Pass",
+      "peca_firewall_active": "Fail",
+      "peca_mfa_enforced": "Fail",
+      "peca_tls_enforced": "Pass",
+      "peca_backup_encrypted": "Pass",
+      "peca_db_encrypted": "Pass",
+      "peca_data_retention": "Pass",
+      "peca_public_ip_critical": "Pass",
+      "peca_unrestricted_ssh": "Pass",
+      "fbr_unattended_upgrades": "Pass",
+      "fbr_ntp_synchronized": "Pass",
+      "fbr_world_writable_files_absent": "Pass",
+      "fbr_root_path_clean": "Pass",
+      "fbr_pii_encrypted": "Pass",
+      "fbr_transaction_logging": "Pass",
+      "fbr_session_timeout": "Pass",
+      "fbr_third_party_consent": "Pass",
+      "fbr_weak_encryption": "Pass",
+      "fbr_data_retention_years": "Pass",
+      "iso_ssh_protocol_2": "Fail",
+      "iso_cron_restricted": "Pass",
+      "iso_core_dumps_disabled": "Fail",
+      "iso_aide_installed": "Fail",
+      "iso_public_bucket": "Fail",
+      "iso_access_review": "Pass",
+      "iso_vulnerability_scanning": "Pass",
+      "iso_incident_response": "Pass",
+      "iso_key_rotation": "Pass",
+      "iso_supplier_review": "Pass",
+      "iso_change_management": "Pass",
+      "nist_least_privilege": "Pass",
+      "nist_continuous_monitoring": "Pass",
+      "nist_mfa": "Fail",
+      "nist_patch_management": "Pass",
+      "nist_log_retention": "Fail",
+      "nist_privileged_monitoring": "Pass",
+      "nist_tls_version": "Fail",
+      "nist_contingency_plan": "Pass",
+      "nist_baseline_config": "Pass",
+      "nist_remote_access": "Pass",
+      "nist_boundary_protection": "Fail"
+    },
+    "corrected": {
+      "peca_ssh_root_disabled": "Pass",
+      "peca_password_min_length": "Pass",
+      "peca_auditd_running": "Pass",
+      "peca_firewall_active": "Pass",
+      "peca_mfa_enforced": "Pass",
+      "peca_tls_enforced": "Pass",
+      "peca_backup_encrypted": "Pass",
+      "peca_db_encrypted": "Pass",
+      "peca_data_retention": "Pass",
+      "peca_public_ip_critical": "Pass",
+      "peca_unrestricted_ssh": "Pass",
+      "fbr_unattended_upgrades": "Pass",
+      "fbr_ntp_synchronized": "Pass",
+      "fbr_world_writable_files_absent": "Pass",
+      "fbr_root_path_clean": "Pass",
+      "fbr_pii_encrypted": "Pass",
+      "fbr_transaction_logging": "Pass",
+      "fbr_session_timeout": "Pass",
+      "fbr_third_party_consent": "Pass",
+      "fbr_weak_encryption": "Pass",
+      "fbr_data_retention_years": "Pass",
+      "iso_ssh_protocol_2": "Pass",
+      "iso_cron_restricted": "Pass",
+      "iso_core_dumps_disabled": "Pass",
+      "iso_aide_installed": "Pass",
+      "iso_public_bucket": "Pass",
+      "iso_access_review": "Pass",
+      "iso_vulnerability_scanning": "Pass",
+      "iso_incident_response": "Pass",
+      "iso_key_rotation": "Pass",
+      "iso_supplier_review": "Pass",
+      "iso_change_management": "Pass",
+      "nist_least_privilege": "Pass",
+      "nist_continuous_monitoring": "Pass",
+      "nist_mfa": "Pass",
+      "nist_patch_management": "Pass",
+      "nist_log_retention": "Pass",
+      "nist_privileged_monitoring": "Pass",
+      "nist_tls_version": "Pass",
+      "nist_contingency_plan": "Pass",
+      "nist_baseline_config": "Pass",
+      "nist_remote_access": "Pass",
+      "nist_boundary_protection": "Pass"
+    },
+    "incomplete": {
+      "peca_ssh_root_disabled": "Error",
+      "peca_password_min_length": "Error",
+      "peca_auditd_running": "Error",
+      "peca_firewall_active": "Error",
+      "peca_mfa_enforced": "Fail",
+      "peca_tls_enforced": "Error",
+      "peca_backup_encrypted": "Error",
+      "peca_db_encrypted": "Error",
+      "peca_data_retention": "Error",
+      "peca_public_ip_critical": "Error",
+      "peca_unrestricted_ssh": "Error",
+      "fbr_unattended_upgrades": "Error",
+      "fbr_ntp_synchronized": "Error",
+      "fbr_world_writable_files_absent": "Error",
+      "fbr_root_path_clean": "Error",
+      "fbr_pii_encrypted": "Error",
+      "fbr_transaction_logging": "Error",
+      "fbr_session_timeout": "Error",
+      "fbr_third_party_consent": "Error",
+      "fbr_weak_encryption": "Error",
+      "fbr_data_retention_years": "Error",
+      "iso_ssh_protocol_2": "Error",
+      "iso_cron_restricted": "Error",
+      "iso_core_dumps_disabled": "Fail",
+      "iso_aide_installed": "Error",
+      "iso_public_bucket": "Error",
+      "iso_access_review": "Error",
+      "iso_vulnerability_scanning": "Error",
+      "iso_incident_response": "Error",
+      "iso_key_rotation": "Error",
+      "iso_supplier_review": "Error",
+      "iso_change_management": "Error",
+      "nist_least_privilege": "Error",
+      "nist_continuous_monitoring": "Error",
+      "nist_mfa": "Fail",
+      "nist_patch_management": "Error",
+      "nist_log_retention": "Error",
+      "nist_privileged_monitoring": "Error",
+      "nist_tls_version": "Error",
+      "nist_contingency_plan": "Error",
+      "nist_baseline_config": "Error",
+      "nist_remote_access": "Error",
+      "nist_boundary_protection": "Error"
+    }
+  }
+}

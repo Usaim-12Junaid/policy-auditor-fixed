@@ -1,0 +1,780 @@
+{
+  "rules": [
+    {
+      "rule_tag": "peca_ssh_root_disabled",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.40",
+      "title": "SSH root login must be disabled",
+      "technical_description": "PermitRootLogin must be 'no' in sshd_config. Direct root SSH violates PECA S.40 unauthorized-access controls.",
+      "severity": "Critical",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "peca_password_min_length",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.41",
+      "title": "Minimum password length >= 8",
+      "technical_description": "PASS_MIN_LEN in /etc/login.defs must be >= 8.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "peca_auditd_running",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.43",
+      "title": "Audit logging must be enabled",
+      "technical_description": "auditd must be active. Ensures system-call audit trails required by PECA.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "peca_firewall_active",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.44",
+      "title": "Host-based firewall must be active",
+      "technical_description": "ufw or firewalld must be active.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "peca_mfa_enforced",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.42",
+      "title": "Multi-factor authentication must be enforced",
+      "technical_description": "MFA must be enabled for all administrative access.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_tls_enforced",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.45",
+      "title": "TLS must be enforced in transit",
+      "technical_description": "All data in transit must be protected with TLS.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_backup_encrypted",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.46",
+      "title": "Backups must be encrypted",
+      "technical_description": "All backup data must be encrypted at rest.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_db_encrypted",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.47",
+      "title": "Database storage must be encrypted",
+      "technical_description": "Database volumes must have encryption enabled.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_data_retention",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.29",
+      "title": "Data retention policy must be declared",
+      "technical_description": "A documented data retention policy must exist for evidentiary purposes.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_public_ip_critical",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.48",
+      "title": "Critical infrastructure must not have public IP",
+      "technical_description": "Resources tagged as critical must not be exposed with a public IP.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "peca_unrestricted_ssh",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016-S.49",
+      "title": "SSH must not be open to 0.0.0.0/0",
+      "technical_description": "Security group rules must not allow SSH from the entire internet.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_unattended_upgrades",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-3.2",
+      "title": "Security patches must be applied within 30 days",
+      "technical_description": "days_since_last_patch must be <= 30.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "fbr_ntp_synchronized",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-3.5",
+      "title": "System clock must be NTP-synchronized",
+      "technical_description": "Accurate time is mandatory for FBR audit log integrity.",
+      "severity": "Medium",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "fbr_world_writable_files_absent",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-4.1",
+      "title": "PII fields must be masked",
+      "technical_description": "PII fields in reports and UI must be masked to prevent data exposure.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_root_path_clean",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-4.2",
+      "title": "RBAC must be enabled",
+      "technical_description": "Role-based access control must be enforced for all system access.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_pii_encrypted",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-2.1",
+      "title": "PII data must be encrypted",
+      "technical_description": "Any dataset containing PII must be encrypted.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_transaction_logging",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-5.3",
+      "title": "Transaction logging must be enabled",
+      "technical_description": "All financial transactions must be logged for audit purposes.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_session_timeout",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-4.3",
+      "title": "Session timeout must be <= 60 minutes",
+      "technical_description": "Idle sessions must time out within 60 minutes.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_third_party_consent",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-8.1",
+      "title": "Third-party data sharing requires consent",
+      "technical_description": "Taxpayer data shared with third parties requires documented consent.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_weak_encryption",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-2.2",
+      "title": "Deprecated encryption algorithms must not be used",
+      "technical_description": "DES, MD5, RC4 must not be used for encryption.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "fbr_data_retention_years",
+      "framework": "FBR",
+      "clause_reference": "FBR-IT-7.2",
+      "title": "Data retention must not exceed 7 years",
+      "technical_description": "Taxpayer records should not be retained beyond 7 years without justification.",
+      "severity": "Low",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_ssh_protocol_2",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.8.20",
+      "title": "Deprecated TLS versions must not be used",
+      "technical_description": "TLS 1.0 has known weaknesses. TLS 1.2+ must be used.",
+      "severity": "Critical",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "iso_cron_restricted",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.8.18",
+      "title": "Session timeout must be configured",
+      "technical_description": "Sessions must have a maximum timeout configured.",
+      "severity": "Medium",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "iso_core_dumps_disabled",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.8.7",
+      "title": "MFA must be enforced",
+      "technical_description": "Multi-factor authentication must be enabled.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "iso_aide_installed",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.8.8",
+      "title": "Audit log retention must be >= 90 days",
+      "technical_description": "Audit logs must be retained for at least 90 days.",
+      "severity": "High",
+      "target_os": "linux"
+    },
+    {
+      "rule_tag": "iso_public_bucket",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.9.4.1",
+      "title": "Storage buckets must not be publicly readable",
+      "technical_description": "S3 buckets must not have public-read ACL.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_access_review",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.9.2.5",
+      "title": "Periodic access rights review must be enabled",
+      "technical_description": "Access rights must be reviewed periodically.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_vulnerability_scanning",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.12.6.1",
+      "title": "Vulnerability scanning must be enabled",
+      "technical_description": "Systems must be regularly scanned for vulnerabilities.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_incident_response",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.16.1.1",
+      "title": "Incident response plan must exist",
+      "technical_description": "A documented incident response plan must be in place.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_key_rotation",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.10.1.1",
+      "title": "Encryption key rotation must be enabled",
+      "technical_description": "Encryption keys must be rotated automatically.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_supplier_review",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.15.2.1",
+      "title": "Supplier security review must be performed",
+      "technical_description": "Third-party suppliers must undergo security review.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "iso_change_management",
+      "framework": "ISO",
+      "clause_reference": "ISO27001-A.12.1.2",
+      "title": "Change management process must be documented",
+      "technical_description": "A change management process must exist.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_least_privilege",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-AC-6",
+      "title": "IAM policies must not grant wildcard actions",
+      "technical_description": "No IAM policy should grant '*' actions.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_continuous_monitoring",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-CA-7",
+      "title": "Continuous monitoring must be enabled",
+      "technical_description": "Security monitoring must be continuously active.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_mfa",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-IA-2",
+      "title": "MFA must be enabled (NIST)",
+      "technical_description": "Multi-factor authentication required per NIST IA-2.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_patch_management",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-SI-2",
+      "title": "Systems must be patched within 30 days",
+      "technical_description": "No more than 30 days without a security patch.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_log_retention",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-AU-11",
+      "title": "Audit logs must be retained >= 90 days",
+      "technical_description": "Audit log retention must be at least 90 days.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_privileged_monitoring",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-AC-2",
+      "title": "Privileged account activity must be monitored",
+      "technical_description": "All privileged account actions must be actively monitored.",
+      "severity": "High",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_tls_version",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-SC-8",
+      "title": "Deprecated TLS 1.0 must not be used",
+      "technical_description": "TLS 1.0 is deprecated. TLS 1.2+ required.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_contingency_plan",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-CP-2",
+      "title": "Contingency/DR plan must exist",
+      "technical_description": "A documented disaster recovery plan must exist.",
+      "severity": "Medium",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_baseline_config",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-CM-2",
+      "title": "Baseline configuration must be documented",
+      "technical_description": "A documented baseline configuration must exist.",
+      "severity": "Low",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_remote_access",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-AC-17",
+      "title": "Remote access must be encrypted",
+      "technical_description": "VPN or remote access sessions must use encryption.",
+      "severity": "Critical",
+      "target_os": "any"
+    },
+    {
+      "rule_tag": "nist_boundary_protection",
+      "framework": "NIST",
+      "clause_reference": "NIST-800-53-SC-7",
+      "title": "Boundary protection must be enabled",
+      "technical_description": "A firewall or boundary protection mechanism must be enabled.",
+      "severity": "High",
+      "target_os": "any"
+    }
+  ],
+  "policies": [
+    {
+      "name": "Database Encryption at Rest",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "Critical",
+      "description": "Database resources must have storage encryption enabled.",
+      "rego_source": "package peca.database_encryption\n\ndeny[msg] {\n    input.resource_type == \"aws_db_instance\"\n    input.storage_encrypted == false\n    msg := \"Failed: Database encryption is missing according to PECA regulations\"\n}"
+    },
+    {
+      "name": "Root SSH Login Permitted",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "High",
+      "description": "sshd configuration must not permit root login.",
+      "rego_source": "package peca.ssh_root_login\n\ndeny[msg] {\n    input.PermitRootLogin == \"yes\"\n    msg := \"Failed: SSH PermitRootLogin is enabled, violating PECA hardening baseline\"\n}"
+    },
+    {
+      "name": "Volume Encryption at Rest",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "Critical",
+      "description": "Every storage volume in the file must be encrypted.",
+      "rego_source": "package peca.volume_encryption\n\ndeny[msg] {\n    v := input.resources[_]\n    v.type == \"aws_ebs_volume\"\n    v.encrypted == false\n    msg := sprintf(\"Failed: Volume %v is not encrypted at rest, violating PECA Sec. 5\", [v.name])\n}"
+    },
+    {
+      "name": "TLS Not Enforced in Transit",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "High",
+      "description": "Data in transit must be protected with TLS.",
+      "rego_source": "package peca.data_in_transit_tls\n\ndeny[msg] {\n    input.enforce_tls == false\n    msg := \"Failed: TLS enforcement is disabled, violating PECA data-in-transit requirement\"\n}"
+    },
+    {
+      "name": "Audit Logging Disabled",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 29",
+      "severity": "High",
+      "description": "Systems must keep audit logs for investigation purposes.",
+      "rego_source": "package peca.audit_logging_disabled\n\ndeny[msg] {\n    input.logging_enabled == false\n    msg := \"Failed: Audit logging is disabled, violating PECA Sec. 29 evidentiary requirements\"\n}"
+    },
+    {
+      "name": "Multi-Factor Authentication Not Enforced",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "High",
+      "description": "Administrative access must require multi-factor authentication.",
+      "rego_source": "package peca.mfa_not_enforced\n\ndeny[msg] {\n    input.mfa_enabled == false\n    msg := \"Failed: Multi-factor authentication is not enforced, violating PECA access-control baseline\"\n}"
+    },
+    {
+      "name": "Critical Infrastructure Exposed with Public IP",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 6",
+      "severity": "Critical",
+      "description": "Resources tagged as critical infrastructure must not have a public IP.",
+      "rego_source": "package peca.public_ip_critical_infra\n\ndeny[msg] {\n    r := input.resources[_]\n    r.type == \"aws_instance\"\n    r.public_ip == true\n    r.criticality == \"high\"\n    msg := sprintf(\"Failed: Critical resource %v is exposed with a public IP, violating PECA Sec. 6\", [r.name])\n}"
+    },
+    {
+      "name": "Weak Password Policy",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "Medium",
+      "description": "Minimum password length must be at least 8 characters.",
+      "rego_source": "package peca.weak_password_policy\n\ndeny[msg] {\n    input.min_password_length < 8\n    msg := \"Failed: Minimum password length is below 8 characters, violating PECA baseline\"\n}"
+    },
+    {
+      "name": "Unrestricted Firewall Ingress on SSH",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 6",
+      "severity": "Critical",
+      "description": "SSH port 22 must not be open to the entire internet (0.0.0.0/0).",
+      "rego_source": "package peca.unrestricted_firewall_ingress\n\ndeny[msg] {\n    rule := input.resources[_]\n    rule.type == \"aws_security_group_rule\"\n    rule.cidr == \"0.0.0.0/0\"\n    rule.from_port == 22\n    msg := sprintf(\"Failed: Security group rule %v opens SSH to 0.0.0.0/0, violating PECA Sec. 6\", [rule.name])\n}"
+    },
+    {
+      "name": "Data Retention Policy Missing",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 29",
+      "severity": "Medium",
+      "description": "A data retention policy must be declared for evidentiary preservation.",
+      "rego_source": "package peca.data_retention_missing\n\ndeny[msg] {\n    not input.retention_policy\n    msg := \"Failed: No data retention policy declared, violating PECA Sec. 29\"\n}"
+    },
+    {
+      "name": "Unencrypted Backup",
+      "framework": "PECA",
+      "clause_reference": "PECA-2016 Sec. 5",
+      "severity": "High",
+      "description": "Backups must be encrypted, not just live data.",
+      "rego_source": "package peca.unencrypted_backup\n\ndeny[msg] {\n    input.backup_encrypted == false\n    msg := \"Failed: Backups are not encrypted, violating PECA data protection baseline\"\n}"
+    },
+    {
+      "name": "Hardcoded Secret in Config",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 3.2",
+      "severity": "Critical",
+      "description": "Plaintext password/secret fields must not appear in configuration.",
+      "rego_source": "package fbr.hardcoded_secret\n\ndeny[msg] {\n    input.password\n    msg := \"Failed: Hardcoded plaintext password field found in configuration\"\n}\n\ndeny[msg] {\n    count(input.secrets) > 0\n    msg := \"Failed: Plaintext 'secrets' block found in configuration\"\n}"
+    },
+    {
+      "name": "Taxpayer Data Not Encrypted",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 2.1",
+      "severity": "Critical",
+      "description": "Any dataset containing PII/taxpayer data must be encrypted.",
+      "rego_source": "package fbr.pii_data_encryption\n\ndeny[msg] {\n    input.contains_pii == true\n    input.encrypted == false\n    msg := \"Failed: Dataset contains PII but is not encrypted, violating FBR Guideline 2.1\"\n}"
+    },
+    {
+      "name": "Role-Based Access Control Missing",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 4.1",
+      "severity": "High",
+      "description": "Systems handling tax data must enforce role-based access control.",
+      "rego_source": "package fbr.access_control_missing\n\ndeny[msg] {\n    input.rbac_enabled == false\n    msg := \"Failed: Role-based access control is disabled, violating FBR Guideline 4.1\"\n}"
+    },
+    {
+      "name": "Transaction Logging Disabled",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 5.3",
+      "severity": "High",
+      "description": "All financial transactions must be logged for audit purposes.",
+      "rego_source": "package fbr.transaction_logging_disabled\n\ndeny[msg] {\n    input.transaction_logging == false\n    msg := \"Failed: Transaction logging is disabled, violating FBR Guideline 5.3\"\n}"
+    },
+    {
+      "name": "Backup Frequency Too Low",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 6.1",
+      "severity": "Medium",
+      "description": "Financial data must be backed up at least once every 24 hours.",
+      "rego_source": "package fbr.backup_frequency_low\n\ndeny[msg] {\n    input.backup_frequency_hours > 24\n    msg := \"Failed: Backup frequency exceeds 24 hours, violating FBR Guideline 6.1\"\n}"
+    },
+    {
+      "name": "Unencrypted API Endpoint",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 2.4",
+      "severity": "High",
+      "description": "API endpoints exposing tax data must require TLS.",
+      "rego_source": "package fbr.unencrypted_api_endpoint\n\ndeny[msg] {\n    ep := input.resources[_]\n    ep.type == \"api_endpoint\"\n    ep.tls_enabled == false\n    msg := sprintf(\"Failed: API endpoint %v does not enforce TLS, violating FBR Guideline 2.4\", [ep.name])\n}"
+    },
+    {
+      "name": "Excessive Data Retention",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 7.2",
+      "severity": "Low",
+      "description": "Taxpayer records should not be retained beyond 7 years without justification.",
+      "rego_source": "package fbr.excessive_data_retention\n\ndeny[msg] {\n    input.retention_years > 7\n    msg := \"Failed: Data retention period exceeds 7 years, violating FBR Guideline 7.2\"\n}"
+    },
+    {
+      "name": "Unconsented Third-Party Data Sharing",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 8.1",
+      "severity": "Critical",
+      "description": "Sharing taxpayer data with third parties requires documented consent.",
+      "rego_source": "package fbr.third_party_sharing_unconsented\n\ndeny[msg] {\n    input.third_party_sharing == true\n    not input.consent_obtained\n    msg := \"Failed: Third-party data sharing is enabled without documented consent, violating FBR Guideline 8.1\"\n}"
+    },
+    {
+      "name": "Weak Encryption Algorithm",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 2.2",
+      "severity": "High",
+      "description": "Deprecated algorithms such as DES must not be used.",
+      "rego_source": "package fbr.weak_encryption_algorithm\n\ndeny[msg] {\n    input.encryption_algorithm == \"DES\"\n    msg := \"Failed: Deprecated encryption algorithm DES in use, violating FBR Guideline 2.2\"\n}"
+    },
+    {
+      "name": "PII Fields Not Masked",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 2.5",
+      "severity": "Medium",
+      "description": "PII fields shown in reports/UI must be masked.",
+      "rego_source": "package fbr.missing_data_masking\n\ndeny[msg] {\n    input.pii_fields_masked == false\n    msg := \"Failed: PII fields are not masked, violating FBR Guideline 2.5\"\n}"
+    },
+    {
+      "name": "Session Timeout Too Long",
+      "framework": "FBR",
+      "clause_reference": "FBR Data Security Guideline 4.3",
+      "severity": "Low",
+      "description": "Idle sessions must time out within 60 minutes.",
+      "rego_source": "package fbr.session_timeout_excessive\n\ndeny[msg] {\n    input.session_timeout_minutes > 60\n    msg := \"Failed: Session timeout exceeds 60 minutes, violating FBR Guideline 4.3\"\n}"
+    },
+    {
+      "name": "Publicly Readable Storage Bucket",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.9.4.1",
+      "severity": "High",
+      "description": "Storage buckets must not have a public-read ACL.",
+      "rego_source": "package iso.public_bucket\n\ndeny[msg] {\n    r := input.resources[_]\n    r.type == \"aws_s3_bucket\"\n    r.acl == \"public-read\"\n    msg := sprintf(\"Failed: Bucket %v is publicly readable, violating ISO 27001 A.9.4.1\", [r.name])\n}"
+    },
+    {
+      "name": "Missing Resource Tags",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.8.1.1",
+      "severity": "Low",
+      "description": "Every resource must carry an 'environment' tag for asset inventory.",
+      "rego_source": "package iso.missing_tags\n\ndeny[msg] {\n    r := input.resources[_]\n    not r.tags.environment\n    msg := sprintf(\"Failed: Resource %v is missing an 'environment' tag, violating ISO 27001 A.8.1.1\", [r.name])\n}"
+    },
+    {
+      "name": "Access Rights Review Missing",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.9.2.5",
+      "severity": "Medium",
+      "description": "Periodic access rights reviews must be enabled.",
+      "rego_source": "package iso.access_review_missing\n\ndeny[msg] {\n    input.access_review_enabled == false\n    msg := \"Failed: Periodic access rights review is disabled, violating ISO 27001 A.9.2.5\"\n}"
+    },
+    {
+      "name": "Change Management Process Missing",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.12.1.2",
+      "severity": "Medium",
+      "description": "A documented change management process must be in place.",
+      "rego_source": "package iso.change_management_missing\n\ndeny[msg] {\n    input.change_management_process == false\n    msg := \"Failed: No change management process defined, violating ISO 27001 A.12.1.2\"\n}"
+    },
+    {
+      "name": "Vulnerability Scanning Disabled",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.12.6.1",
+      "severity": "High",
+      "description": "Systems must be regularly scanned for known vulnerabilities.",
+      "rego_source": "package iso.vulnerability_scanning_disabled\n\ndeny[msg] {\n    input.vulnerability_scanning == false\n    msg := \"Failed: Vulnerability scanning is disabled, violating ISO 27001 A.12.6.1\"\n}"
+    },
+    {
+      "name": "Incident Response Plan Missing",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.16.1.1",
+      "severity": "High",
+      "description": "A documented incident response plan must exist.",
+      "rego_source": "package iso.incident_response_plan_missing\n\ndeny[msg] {\n    not input.incident_response_plan\n    msg := \"Failed: No incident response plan defined, violating ISO 27001 A.16.1.1\"\n}"
+    },
+    {
+      "name": "Asset Owner Not Documented",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.8.1.2",
+      "severity": "Low",
+      "description": "Every resource must have a documented asset owner.",
+      "rego_source": "package iso.asset_owner_missing\n\ndeny[msg] {\n    r := input.resources[_]\n    not r.owner\n    msg := sprintf(\"Failed: Resource %v has no documented asset owner, violating ISO 27001 A.8.1.2\", [r.name])\n}"
+    },
+    {
+      "name": "Encryption Key Rotation Disabled",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.10.1.1",
+      "severity": "Medium",
+      "description": "Encryption keys must be rotated automatically.",
+      "rego_source": "package iso.key_rotation_disabled\n\ndeny[msg] {\n    input.key_rotation_enabled == false\n    msg := \"Failed: Automatic encryption key rotation is disabled, violating ISO 27001 A.10.1.1\"\n}"
+    },
+    {
+      "name": "Physical Security Controls Undocumented",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.11.1.1",
+      "severity": "Low",
+      "description": "Physical security controls for hosting facilities must be documented.",
+      "rego_source": "package iso.physical_security_undocumented\n\ndeny[msg] {\n    not input.physical_security_controls\n    msg := \"Failed: Physical security controls are not documented, violating ISO 27001 A.11.1.1\"\n}"
+    },
+    {
+      "name": "Supplier Security Review Missing",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.15.2.1",
+      "severity": "Medium",
+      "description": "Third-party suppliers must undergo a security review.",
+      "rego_source": "package iso.supplier_security_review_missing\n\ndeny[msg] {\n    input.third_party_review == false\n    msg := \"Failed: Supplier security review is not performed, violating ISO 27001 A.15.2.1\"\n}"
+    },
+    {
+      "name": "Clock Synchronization Disabled",
+      "framework": "ISO",
+      "clause_reference": "ISO 27001 A.12.4.4",
+      "severity": "Low",
+      "description": "System clocks must be synchronised (e.g. via NTP) for reliable log correlation.",
+      "rego_source": "package iso.clock_sync_disabled\n\ndeny[msg] {\n    input.ntp_enabled == false\n    msg := \"Failed: Clock synchronization (NTP) is disabled, violating ISO 27001 A.12.4.4\"\n}"
+    },
+    {
+      "name": "Least Privilege Violation (Wildcard IAM Action)",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 AC-6",
+      "severity": "Critical",
+      "description": "IAM policies must not grant wildcard ('*') actions.",
+      "rego_source": "package nist.least_privilege_violation\n\ndeny[msg] {\n    p := input.resources[_]\n    p.type == \"iam_policy\"\n    p.wildcard_action == true\n    msg := sprintf(\"Failed: IAM policy %v grants wildcard actions, violating NIST 800-53 AC-6\", [p.name])\n}"
+    },
+    {
+      "name": "Boundary Protection Missing",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 SC-7",
+      "severity": "High",
+      "description": "A firewall/boundary protection mechanism must be enabled.",
+      "rego_source": "package nist.boundary_protection_missing\n\ndeny[msg] {\n    input.firewall_enabled == false\n    msg := \"Failed: Boundary protection (firewall) is disabled, violating NIST 800-53 SC-7\"\n}"
+    },
+    {
+      "name": "Continuous Monitoring Disabled",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 CA-7",
+      "severity": "Medium",
+      "description": "Continuous security monitoring must be enabled.",
+      "rego_source": "package nist.continuous_monitoring_disabled\n\ndeny[msg] {\n    input.continuous_monitoring == false\n    msg := \"Failed: Continuous monitoring is disabled, violating NIST 800-53 CA-7\"\n}"
+    },
+    {
+      "name": "Multi-Factor Authentication Missing (NIST)",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 IA-2",
+      "severity": "High",
+      "description": "Identification and authentication must include multi-factor authentication.",
+      "rego_source": "package nist.multi_factor_auth_missing\n\ndeny[msg] {\n    input.mfa_enabled == false\n    msg := \"Failed: Multi-factor authentication is not enabled, violating NIST 800-53 IA-2\"\n}"
+    },
+    {
+      "name": "System Patching Overdue",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 SI-2",
+      "severity": "High",
+      "description": "Systems must not go more than 30 days without a security patch.",
+      "rego_source": "package nist.system_patching_overdue\n\ndeny[msg] {\n    input.days_since_last_patch > 30\n    msg := \"Failed: System has not been patched in over 30 days, violating NIST 800-53 SI-2\"\n}"
+    },
+    {
+      "name": "Contingency Plan Missing",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 CP-2",
+      "severity": "Medium",
+      "description": "A documented contingency / disaster recovery plan must exist.",
+      "rego_source": "package nist.contingency_plan_missing\n\ndeny[msg] {\n    not input.contingency_plan\n    msg := \"Failed: No contingency plan defined, violating NIST 800-53 CP-2\"\n}"
+    },
+    {
+      "name": "Audit Log Retention Too Short",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 AU-11",
+      "severity": "Medium",
+      "description": "Audit logs must be retained for at least 90 days.",
+      "rego_source": "package nist.audit_log_retention_short\n\ndeny[msg] {\n    input.log_retention_days < 90\n    msg := \"Failed: Audit log retention is under 90 days, violating NIST 800-53 AU-11\"\n}"
+    },
+    {
+      "name": "Privileged Account Activity Unmonitored",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 AC-2",
+      "severity": "High",
+      "description": "Privileged account activity must be actively monitored.",
+      "rego_source": "package nist.privileged_account_unmonitored\n\ndeny[msg] {\n    input.privileged_account_monitoring == false\n    msg := \"Failed: Privileged account monitoring is disabled, violating NIST 800-53 AC-2\"\n}"
+    },
+    {
+      "name": "Deprecated TLS Version in Use",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 SC-8",
+      "severity": "Critical",
+      "description": "TLS 1.0 must not be used for data in transit.",
+      "rego_source": "package nist.deprecated_tls_version\n\ndeny[msg] {\n    input.tls_version == \"TLSv1.0\"\n    msg := \"Failed: Deprecated TLS 1.0 is in use, violating NIST 800-53 SC-8\"\n}"
+    },
+    {
+      "name": "Baseline Configuration Undocumented",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 CM-2",
+      "severity": "Low",
+      "description": "A documented baseline configuration must exist for the system.",
+      "rego_source": "package nist.baseline_config_missing\n\ndeny[msg] {\n    not input.baseline_configuration\n    msg := \"Failed: No baseline configuration documented, violating NIST 800-53 CM-2\"\n}"
+    },
+    {
+      "name": "Remote Access Not Encrypted",
+      "framework": "NIST",
+      "clause_reference": "NIST 800-53 AC-17",
+      "severity": "Critical",
+      "description": "Remote access (e.g. VPN) sessions must be encrypted.",
+      "rego_source": "package nist.remote_access_unencrypted\n\ndeny[msg] {\n    input.vpn_encrypted == false\n    msg := \"Failed: Remote access session is not encrypted, violating NIST 800-53 AC-17\"\n}"
+    }
+  ],
+  "sampleEvidence": {
+    "PermitRootLogin": "no",
+    "min_password_length": 8,
+    "logging_enabled": true,
+    "firewall_enabled": false,
+    "mfa_enabled": false,
+    "enforce_tls": true,
+    "backup_encrypted": true,
+    "storage_encrypted": true,
+    "retention_policy": true,
+    "resources": [],
+    "days_since_last_patch": 30,
+    "ntp_enabled": true,
+    "pii_fields_masked": true,
+    "rbac_enabled": true,
+    "pii_encrypted": true,
+    "transaction_logging": true,
+    "session_timeout_minutes": 60,
+    "third_party_consent": true,
+    "encryption_algorithm": "AES-256",
+    "retention_years": 7,
+    "tls_version": "TLSv1.3",
+    "log_retention_days": 90,
+    "access_review_enabled": true,
+    "vulnerability_scanning": true,
+    "incident_response_plan": true,
+    "key_rotation_enabled": true,
+    "third_party_review": true,
+    "change_management_process": true,
+    "continuous_monitoring": true,
+    "privileged_account_monitoring": true,
+    "contingency_plan": true,
+    "baseline_configuration": true,
+    "vpn_encrypted": true
+  }
+}
