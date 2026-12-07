@@ -54,15 +54,17 @@ logger = get_task_logger(__name__)
 
 def _sync_db_url() -> str:
     url = settings.DATABASE_URL
+    if url.startswith("sqlite+aiosqlite://"):
+        return url.replace("sqlite+aiosqlite://", "sqlite+pysqlite://", 1)
     # Replace asyncpg driver with psycopg2
     return url.replace("postgresql+asyncpg://", "postgresql+psycopg2://")
 
 
-_sync_engine = create_engine(
-    _sync_db_url(),
-    pool_size=5,
-    max_overflow=10,
-    pool_pre_ping=True,
+_worker_db_url = _sync_db_url()
+_sync_engine = (
+    create_engine(_worker_db_url)
+    if _worker_db_url.startswith("sqlite")
+    else create_engine(_worker_db_url, pool_size=5, max_overflow=10, pool_pre_ping=True)
 )
 SyncSession = sessionmaker(bind=_sync_engine, expire_on_commit=False)
 

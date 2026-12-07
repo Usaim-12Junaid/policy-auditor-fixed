@@ -1,5 +1,6 @@
 from __future__ import annotations
 import uuid, yaml, json
+import asyncio
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -83,10 +84,15 @@ async def upload_scan_file(
     if ext not in allowed:
         raise HTTPException(status_code=400, detail='Only .yaml, .yml, or .json files are accepted')
 
-    content = await file.read()
+    content = await file.read(2 * 1024 * 1024 + 1)
+    await file.close()
     if len(content) > 2 * 1024 * 1024:
         raise HTTPException(status_code=400, detail='File too large - maximum 2MB')
 
+    if len(content) > 2 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail='File too large - maximum 2MB')
+    if not content:
+        raise HTTPException(status_code=400, detail='File is empty')
     try:
         if ext == '.json':
             input_data = json.loads(content)
@@ -100,18 +106,32 @@ async def upload_scan_file(
         raise
     except Exception as e:
         raise HTTPException(status_code=400, detail=f'Failed to parse file: {e}')
+    if not isinstance(input_data, dict):
+        raise HTTPException(status_code=400, detail='Scan document must contain a JSON/YAML object')
 
     from app.core.compliance_manifest import RULE_MANIFEST
 
     findings = []
-    passed = failed = 0
+    passed = failed = errors = 0
 
     for rule in RULE_MANIFEST:
         if not rule.get('yaml_check'):
             continue
         violations = run_yaml_check(rule, input_data)
-        status = 'Fail' if violations else 'Pass'
-        if violations:
+        check = rule['yaml_check']
+        # Missing required data is unknown, never a successful compliance result.
+        collection_check = check['op'] in {
+            'no_public_bucket', 'no_public_ip_critical', 'no_open_ssh', 'no_wildcard_iam'
+        }
+        missing = ('resources' not in input_data) if collection_check else (
+            bool(check.get('field')) and check['field'] not in input_data
+        )
+        status = 'Error' if missing else ('Fail' if violations else 'Pass')
+        if missing:
+            violations = [f"Unable to evaluate: required field '{check['field']}' is missing."]
+        if missing:
+            errors += 1
+        elif violations:
             failed += 1
         else:
             passed += 1
@@ -130,7 +150,7 @@ async def upload_scan_file(
         total_rules=total,
         passed_rules=passed,
         failed_rules=failed,
-        error_rules=0,
+        error_rules=errors,
         started_at=now,
         completed_at=now,
     )
@@ -146,7 +166,7 @@ async def upload_scan_file(
         'total_policies': total,
         'passed_policies': passed,
         'failed_policies': failed,
-        'error_policies': 0,
+        'error_policies': errors,
         'started_at': now.isoformat(),
         'completed_at': now.isoformat(),
         'created_at': now.isoformat(),

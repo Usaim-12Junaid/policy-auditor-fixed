@@ -67,6 +67,21 @@ class ComplianceRule(SQLModel, table=True):
     is_active: bool = Field(default=True)
     created_at: datetime = Field(default_factory=_utcnow)
 
+class Policy(SQLModel, table=True):
+    __tablename__ = "policies"
+    id: str = Field(default_factory=_new_uuid, primary_key=True)
+    name: str = Field(max_length=256)
+    package_name: str = Field(unique=True, index=True, max_length=256)
+    framework: str = Field(default="PECA", max_length=32)
+    clause_reference: str = Field(default="", max_length=128)
+    description: str = Field(default="", max_length=2000)
+    severity: str = Field(default="High", max_length=16)
+    rego_source: str
+    is_active: bool = Field(default=True)
+    created_by: Optional[str] = Field(default=None, foreign_key="users.id")
+    created_at: datetime = Field(default_factory=_utcnow)
+    updated_at: datetime = Field(default_factory=_utcnow)
+
 class AuditRun(SQLModel, table=True):
     __tablename__ = "audit_runs"
     id: str = Field(default_factory=_new_uuid, primary_key=True)

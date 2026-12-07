@@ -53,7 +53,7 @@ async def get_audit_run(run_id: str, _ = Depends(require_auditor_or_above), db: 
 @router.websocket("/stream/{run_id}")
 async def audit_stream(websocket: WebSocket, run_id: str,
     access_token: Optional[str] = Cookie(default=None)):
-    token = access_token or websocket.query_params.get("token")
+    token = access_token
     if not token:
         await websocket.close(code=4001, reason="Unauthorized")
         return

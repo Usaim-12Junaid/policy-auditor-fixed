@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import api_v1_router
@@ -18,7 +21,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Policy Auditor",
+    title="Automated Policy-as-Code Framework for Continuous Governance, Risk, and Compliance (GRC) Monitoring",
     description=(
         "Automated compliance auditing platform for PECA, FBR, and ISO frameworks. "
         "Runs Ansible-based checks against target machines and streams real-time results."
@@ -38,6 +41,21 @@ app.add_middleware(
 )
 
 app.include_router(api_v1_router)
+
+_frontend = Path(__file__).parent / "frontend" / "dist"
+if _frontend.exists():
+    app.mount("/assets", StaticFiles(directory=_frontend / "assets"), name="frontend-assets")
+
+@app.get("/", include_in_schema=False)
+async def dashboard():
+    index = _frontend / "index.html"
+    return FileResponse(index) if index.is_file() else RedirectResponse("/docs")
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+async def favicon():
+    icon = _frontend / "favicon.svg"
+    return FileResponse(icon, media_type="image/svg+xml") if icon.is_file() else Response(status_code=204)
 
 
 @app.get("/health", tags=["Health"])

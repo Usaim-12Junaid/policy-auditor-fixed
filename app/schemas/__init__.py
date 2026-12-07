@@ -60,6 +60,45 @@ class ComplianceRuleRead(BaseModel):
     is_active: bool
     model_config = {"from_attributes": True}
 
+class PolicyValidateRequest(BaseModel):
+    rego_source: str = Field(min_length=1, max_length=50000)
+
+class PolicyValidateResponse(BaseModel):
+    valid: bool
+    package: Optional[str] = None
+    rule_count: int = 0
+    error: Optional[str] = None
+
+class PolicyCreate(PolicyValidateRequest):
+    name: str = Field(min_length=1, max_length=256)
+    framework: str = Field(default="PECA", max_length=32)
+    clause_reference: str = Field(default="", max_length=128)
+    description: str = Field(default="", max_length=2000)
+    severity: str = Field(default="High", max_length=16)
+
+class PolicyUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, max_length=256)
+    framework: Optional[str] = Field(default=None, max_length=32)
+    clause_reference: Optional[str] = Field(default=None, max_length=128)
+    description: Optional[str] = Field(default=None, max_length=2000)
+    severity: Optional[str] = Field(default=None, max_length=16)
+    rego_source: Optional[str] = Field(default=None, max_length=50000)
+    is_active: Optional[bool] = None
+
+class PolicyRead(BaseModel):
+    id: str
+    name: str
+    package_name: str
+    framework: str
+    clause_reference: str
+    description: str
+    severity: str
+    rego_source: str
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+    model_config = {"from_attributes": True}
+
 class AuditTriggerRequest(BaseModel):
     target_machine_ids: List[str] = Field(min_length=1)
     rule_tags: Optional[List[str]] = None
